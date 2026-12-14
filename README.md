@@ -78,7 +78,7 @@ corepack pnpm add --ignore-workspace cortico-world-simple-trpg-check
 }
 ```
 
-`evidence` 描述已经确立的能力证据，例如训练经历、实操经验和同行评价，不直接填写技能数值或档位名。伤势、工具、天气等情境因素填写在对应字段，由 agent 据此选择 `bonus` 或 `grade`。`character.condition` 与 `situation` 的五个字段都必填，无影响时写“无”。
+`evidence` 描述已经确立的能力证据，例如训练经历、实操经验和同行评价，不直接填写技能数值或档位名。`character.condition` 与 `situation` 的五个字段都必填，无影响时写“无”，要求英文时写“none”。伤势、工具、天气等临时影响计入 `bonus`，任务本身的难度用 `grade` 表示。单人检定的两项修正都填在对应的 `checks` 条目内，普通难度可省略 `grade`。
 
 回执包含诊断结果，末尾的“显示：”块供 agent 原样展示。例如：
 
@@ -88,7 +88,7 @@ corepack pnpm add --ignore-workspace cortico-world-simple-trpg-check
 
 两个会推理、会反应的角色互相比试时使用 `simple_trpg_check_roll_contest`。`actor` 和 `opponent` 各提供 `name`、`traits`、`condition`、`situation` 与 `checks`；每侧的 `bonus`、`joint` 填在该侧顶层。
 
-完整工具约定见 [环境提示词](src/ENV_PROMPT.md)。
+[环境提示词](src/ENV_PROMPT.md) 包含暗处辨认印记和捉迷藏的例子。检定失败也是有效结果，只有工具报错才按原因修正重试。
 
 ## 检定规则
 

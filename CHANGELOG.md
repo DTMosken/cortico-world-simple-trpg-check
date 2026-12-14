@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Shorten both check schemas and give the agent examples for individual and opposed checks in the environment prompt. Arguments and dice rules are unchanged.
+- Apply the configured English input instruction to the default environment prompt.
+
 ## 0.4.3 - 2026-11-13
 
 - Save a Jev API key for the selected service directly in the configuration panel. Existing keys and legacy key lookup remain supported.
