@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ToolCallContext } from 'cortico/core/types.ts';
+import { renderWorldEnvPrompt } from 'cortico/core/prefix.ts';
 import { dryMountWorld, fakeWorldContext } from 'cortico/extensions/dry-mount.ts';
 import { SIMPLE_TRPG_CHECK } from '../src/definition.ts';
 import { SimpleTrpgCheckWorld } from '../src/world.ts';
@@ -185,12 +186,17 @@ describe('Simple TRPG Check World', () => {
     expect(result.text).not.toContain('第 1 项问题');
   });
 
-  it('changes only the agent language instruction when the checkbox changes', async () => {
+  it('renders the English input rule in the environment only when enabled', async () => {
     const ctx = fakeWorldContext(SIMPLE_TRPG_CHECK, { scratchDir });
     const world = SIMPLE_TRPG_CHECK.create(ctx);
-    expect((await world.envPromptVars())?.['simpleTrpgCheck.languageRule']).toBe('');
+    const original = (await renderWorldEnvPrompt(world)).text;
+    expect(original).toContain('填“无”');
+    expect(original).not.toContain('英文填写');
     ctx.persist({ forceMultilingual: true });
-    expect((await world.envPromptVars())?.['simpleTrpgCheck.languageRule']).toContain('英文填写');
+    const enabled = (await renderWorldEnvPrompt(world)).text;
+    expect(enabled).toContain('英文填写');
+    expect(enabled).toContain('填“none”');
+    expect(enabled).not.toContain('填“无”');
   });
 
   it('saves declared fields through the config panel and rejects invalid values', async () => {
