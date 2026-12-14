@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.4 - 2026-12-15
 
 - Shorten both check schemas and give the agent examples for individual and opposed checks in the environment prompt. Arguments and dice rules are unchanged.
 - Apply the configured English input instruction to the default environment prompt.
